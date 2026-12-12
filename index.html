@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Barrel_o_Monkify Demo</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link href="static/styles.css" rel="stylesheet">
+        <meta name="author" content="Marcus Eng">
+    </head> 
+
+    <body style="overflow-x: hidden; overflow-y: visible; 
+                height: 100%; margin: 0px; padding: 0;
+                /* background-color: rgb(34, 105, 167); */
+                background: radial-gradient(ellipse at bottom,rgb(73, 69, 112),rgb(4, 13, 26));
+                background-attachment: fixed;" >
+        
+        <audio preload="auto" id="droplet">
+            <source src="static/mrstokes302-water-droplet-sfx-mrstokes302-530199.mp3" alt="Sound effect of a water droplet"  loading="lazy"></source>
+            Audio provided by Mrstokes302 on pixabay.
+        </audio>
+        <audio preload="auto" id="thump">
+            <source src="static/freesound_community-pat-cloth-6727.mp3" alt="Sound effect of a soft thump"  loading="lazy"></source>
+            Audio provided by freesound_community on pixabay.
+        </audio>
+
+        <div id="stars"></div>
+        <div id="clouds"></div>
+
+        <div id="monkeyholder" 
+        style="width: 100%; 
+        min-height:100vh; 
+        transform: translateY(-55px);
+        margin:auto; 
+        /* background-color: rgb(240, 240, 249); overflow-y: visible; */
+        animation: swingmore ease-in-out 1s infinite alternate;
+        transform-origin: top right;"> </div>
+
+        <div id="moon">
+            <svg id="actual_moon" height="140" width="500" xmlns="http://www.w3.org/2000/svg">
+                <ellipse rx="100" ry="50" cx="120" cy="80"
+                style="fill:rgb(228, 225, 234);stroke-width:3" />
+              </svg>
+        </div>
+
+        <div id="darkness"></div>
+        <div id="highlight"></div>
+        
+        
+    
+        <script src="scripts.js"></script>   
+    </body>
+
+</html>
+
