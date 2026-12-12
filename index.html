@@ -8,7 +8,7 @@
         <meta name="author" content="Marcus Eng">
     </head> 
 
-    <body style="overflow-x: hidden; overflow-y: visible; 
+    <body style="overflow-x: visible; overflow-y: visible; 
                 height: 100%; margin: 0px; padding: 0;
                 /* background-color: rgb(34, 105, 167); */
                 background: radial-gradient(ellipse at bottom,rgb(73, 69, 112),rgb(4, 13, 26));
@@ -30,7 +30,8 @@
         style="width: 100%; 
         min-height:100vh; 
         transform: translateY(-55px);
-        margin:auto; 
+        margin:0; 
+        right: 2em;
         /* background-color: rgb(240, 240, 249); overflow-y: visible; */
         animation: swingmore ease-in-out 1s infinite alternate;
         transform-origin: top right;"> </div>
@@ -39,7 +40,10 @@
             <svg id="actual_moon" height="140" width="500" xmlns="http://www.w3.org/2000/svg">
                 <ellipse rx="100" ry="50" cx="120" cy="80"
                 style="fill:rgb(228, 225, 234);stroke-width:3" />
-              </svg>
+            </svg>
+            <div style="position: absolute; bottom:0; left:1em; opacity: 10%; color:rgba(142, 170, 231, 0.816);">
+                “<a href="https://www.flickr.com/photos/webtreatsetc/5584892057" title="Webtreats Tileable Cloud Patterns and Texture 3">Webtreats Tileable Cloud Patterns and Texture 3</a>” by <a href="https://www.flickr.com/photos/webtreatsetc">webtreats</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.en" rel="license noopener noreferrer">CC BY 2.0</a>
+            </div>
         </div>
 
         <div id="darkness"></div>

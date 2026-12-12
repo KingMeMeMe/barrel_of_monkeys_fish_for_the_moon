@@ -6,6 +6,8 @@ function getRandomInt(min, max) {
     return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); 
   }
 
+var notFirst = false;
+
 const options = {
     rootMargin: "0px 0px -10%",
     scrollMargin: "0px",
@@ -15,7 +17,11 @@ const options = {
 const callback = (entries) => {
     entries.forEach((entry) => {
         if (!(entry.isIntersecting)) {
-            window.scrollBy(0,500);
+            window.scrollBy(0,350);
+        }
+
+        if (entry.getBoundingClientRect().x <= window.innerWidth*0.5){
+            window.scrollBy(window.innerWidth*0.3,0);
         }
     });
   };
@@ -23,7 +29,6 @@ const callback = (entries) => {
 const observer = new IntersectionObserver(callback, options);
 
 
-var notFirst = false;
 window.onload = function(){
     addMonkey();
     notFirst = true;
@@ -37,6 +42,7 @@ var lastMonkeyVar = null;
 var lastMonkeyColor = null;
 var lastMonkeyPos = null;
 var samePosCount = 0;
+var reached = false;
 
 const pitches = [0.75, 1.0, 2.0, 2.5]
 
@@ -58,36 +64,49 @@ function addMonkey() {
    
 
     monkey.classList.add('monkey');
-    if (getRandomInt(0, 3) < 2){
-        monkey.classList.add('monkey_right');
 
+    if (reached){
         if (lastMonkeyPos == 'right') {
-            monkey.classList.add('right_right');
-            samePosCount += 1;
-        } else {
+            monkey.classList.add('monkey_left');
+            monkey.classList.add('right_left');
+            lastMonkeyPos = 'left';
+        } 
+        else {
+            monkey.classList.add('monkey_right');
             monkey.classList.add('left_right');
-            samePosCount = 0;
+            lastMonkeyPos = 'right';
         }
-
-        lastMonkeyPos = 'right';
     }
     else {
-        monkey.classList.add('monkey_left');
+        if (getRandomInt(0, 3) < 2 || (lastMonkeyPos == 'left' && samePosCount > 1)){
+            monkey.classList.add('monkey_right');
 
-        if (lastMonkeyPos == 'left') {
-            monkey.classList.add('left_left');
-            samePosCount += 1;
-        } else {
-            monkey.classList.add('right_left');
-            samePosCount = 0;
+            if (lastMonkeyPos == 'right') {
+                monkey.classList.add('right_right');
+                samePosCount += 1;
+            } else {
+                monkey.classList.add('left_right');
+                samePosCount = 0;
+            }
+
+            lastMonkeyPos = 'right';
         }
+        else {
+            monkey.classList.add('monkey_left');
 
-        lastMonkeyPos = 'left';
+            if (lastMonkeyPos == 'left') {
+                monkey.classList.add('left_left');
+                samePosCount += 1;
+            } else {
+                monkey.classList.add('right_left');
+                samePosCount = 0;
+            }
 
+            lastMonkeyPos = 'left';
+
+        }
     }
 
-    console.log(samePosCount)
-    console.log(lastMonkeyPos)
 
     document.getElementById('monkeyholder').appendChild(monkey);
 
@@ -111,25 +130,24 @@ function addMonkey() {
     let moon = document.getElementById('moon');
     var rect = monkey.getBoundingClientRect(); 
     if (notFirst && (rect.x <= window.innerWidth*0.25)){
+        if (!reached){
+            reached = true;
+        }
     
         moon.style.opacity = '1';
         document.getElementById('actual_moon').style.transform = `translateX(${rect.x*0.25+20}px)`;
 
-        let moonrect = moon.getBoundingClientRect();
-        if (rect.bottom > moonrect.top){
-            
-            thissound=document.getElementById('droplet');
-            thissound.play(); 
-            alert("You've reached the moon!");
-            monkey.setAttribute('onclick', '');
-        }
+        document.getElementById('monkeyholder').style.width = (document.getElementById('monkeyholder').offsetWidth+10)+'px';
 
     }
-    else {
-      if ((moon.style.opacity != '1') && (document.getElementsByClassName('monkey').length)*200 > window.innerWidth) {
-            document.getElementById('monkeyholder').style.height = (document.getElementById('monkeyholder').offsetHeight+150)+'px';
-        }  
+
+    if (notFirst && (rect.x <= window.innerWidth*0.25)){
+        document.getElementById('monkeyholder').style.width = (document.getElementById('monkeyholder').offsetWidth+75)+'px';
     }
+    
+    if ((document.getElementsByClassName('monkey').length)*200 > window.innerHeight) {
+        document.getElementById('monkeyholder').style.height = (document.getElementById('monkeyholder').offsetHeight+150)+'px';
+    } 
 
     
 
